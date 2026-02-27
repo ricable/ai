@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opensrc": {
+      "command": "npx",
+      "args": ["opensrc-mcp"]
+    }
+  }
+}

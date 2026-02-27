@@ -1,0 +1,5 @@
+node_modules/
+opensrc/
+dist/
+*.db
+.env

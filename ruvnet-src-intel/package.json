@@ -1,0 +1,24 @@
+{
+  "name": "ruvnet-src-intel",
+  "version": "1.0.0",
+  "description": "opensrc + ruvnet AgentDB / RuVector source intelligence",
+  "private": true,
+  "scripts": {
+    "fetch": "npx opensrc ruvnet/claude-flow ruvnet/RuVector ruvnet/ruvllm ruvnet/ruvltra ruvnet/ruv-fann ruvnet/agentic-flow",
+    "index": "ts-node src/index-skill.ts",
+    "search": "ts-node src/search.ts",
+    "ctx": "npm run fetch && npm run index",
+    "refresh": "npm run fetch && npm run index"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "fast-glob": "^3.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.5.0"
+  }
+}

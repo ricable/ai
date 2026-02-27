@@ -1,0 +1,37 @@
+[env]
+RUVNET_ORG = "ruvnet"
+
+[tasks.fetch-all]
+description = "Fetch full source graph for all ruvnet packages"
+run = """
+  npx opensrc ruvnet/claude-flow \
+               ruvnet/RuVector \
+               ruvnet/ruvllm \
+               ruvnet/ruvltra \
+               ruvnet/ruv-fann \
+               ruvnet/agentic-flow \
+               --verbose
+"""
+
+[tasks.fetch-core]
+description = "Fetch only core inference + vector packages"
+run = "npx opensrc ruvnet/ruvllm ruvnet/RuVector ruvnet/ruv-fann"
+
+[tasks.refresh]
+description = "Re-fetch all to match current lockfile versions"
+run = "mise run fetch-all"
+
+[tasks.index]
+description = "Parse + index all opensrc into AgentDB RVF store"
+run = "npx ts-node src/index-skill.ts"
+
+[tasks.search]
+description = "Semantic search over indexed ruvnet source"
+run = "npx ts-node src/search.ts"
+
+[tasks.ctx]
+description = "Full bootstrap: fetch + index"
+run = """
+  mise run fetch-all
+  mise run index
+"""
