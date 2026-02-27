@@ -1,4 +1,5 @@
 {
   "sources": [],
-  "rootDir": "opensrc"
+  "rootDir": "opensrc",
+  "allowFileModifications": false
 }

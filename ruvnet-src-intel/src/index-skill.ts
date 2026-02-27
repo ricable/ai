@@ -57,9 +57,7 @@ function initDB(db: Database.Database) {
       id UNINDEXED,
       pkg,
       file,
-      content,
-      content='rvf_chunks',
-      content_rowid='rowid'
+      content
     );
   `);
 }
@@ -104,16 +102,17 @@ function upsertChunks(db: Database.Database, chunks: RVFChunk[]) {
       (@id, @pkg, @file, @chunk_index, @content, @tokens, @sha, @indexed_at)
   `);
 
+  const deleteFTS = db.prepare(`DELETE FROM rvf_fts WHERE id = @id`);
   const insertFTS = db.prepare(`
     INSERT INTO rvf_fts (id, pkg, file, content)
     VALUES (@id, @pkg, @file, @content)
-    ON CONFLICT DO NOTHING
   `);
 
   const now = Date.now();
   const tx  = db.transaction((rows: RVFChunk[]) => {
     for (const row of rows) {
       insert.run({ ...row, indexed_at: now });
+      deleteFTS.run({ id: row.id });
       insertFTS.run({ id: row.id, pkg: row.pkg, file: row.file, content: row.content });
     }
   });
